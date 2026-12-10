@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roblox Developer Portfolio</title>
+  <title>Mystifine - Roblox Portfolio</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -16,7 +17,6 @@
       --border-glow: rgba(56, 189, 248, 0.35);
       --accent-cyan: #38bdf8;
       --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --font-display: 'Space Grotesk', sans-serif;
@@ -28,10 +28,10 @@
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-base);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.07) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
       background-size: 100% 100%, 40px 40px, 40px 40px;
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -39,180 +39,120 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Top Bar */
-    nav {
-      padding: 1.5rem 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Sticky Clean Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 10, 15, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
-    .logo {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      justify-content: space-between;
     }
-    .logo-cube {
-      width: 14px;
-      height: 14px;
-      border: 2.5px solid var(--accent-cyan);
-      transform: rotate(15deg);
-      border-radius: 3px;
-    }
-    .status-pill {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent-emerald);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.025em;
     }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent-emerald);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-emerald);
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
     }
 
-    /* Bento Hero Grid */
-    .bento-hero {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 1.25rem;
-      margin-top: 2.5rem;
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 5rem;
     }
-    .bento-box {
+
+    /* Compact Intro Banner */
+    .intro-banner {
+      margin-bottom: 2rem;
+      max-width: 680px;
+    }
+    .intro-banner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .intro-banner h1 span {
+      color: var(--accent-cyan);
+    }
+    .intro-banner p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    /* Accumulated Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 2.25rem;
+      border-radius: 18px;
+      padding: 1.5rem 1.65rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 0.2s ease;
     }
-    .tag-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+    .stat-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
     }
-    .tech-tag {
+    .stat-label {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-      max-width: 520px;
-      margin-bottom: 1.75rem;
-    }
-    .cta-group {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--accent-cyan);
-      color: #05080f;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.7rem 1.35rem;
-      border-radius: 10px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      padding: 0.7rem 1.2rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .btn-secondary:hover {
-      border-color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.06);
-    }
-
-    /* Right Bento Telemetry Stack */
-    .telemetry-stack {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    .stat-tile {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 1.65rem 1.85rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .stat-header {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
     }
-    .stat-big {
+    .stat-value {
       font-family: var(--font-display);
-      font-size: 2.5rem;
+      font-size: 2.25rem;
       font-weight: 700;
       letter-spacing: -0.03em;
       color: var(--text-main);
+      line-height: 1.1;
     }
-    .stat-big span { color: var(--accent-cyan); }
+    .stat-value .accent {
+      color: var(--accent-cyan);
+    }
 
-    /* Filter Bar & Showcase Section */
-    .work-section { margin: 4rem 0 5rem; }
-    .work-header {
+    /* Portfolio Controls (Filter + Sort) */
+    .controls-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-    .work-header h2 {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .filter-pills {
       display: flex;
@@ -228,9 +168,12 @@
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
-    .filter-btn:hover { color: var(--text-main); border-color: rgba(255,255,255,0.2); }
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
     .filter-btn.active {
       background: var(--text-main);
       color: var(--bg-base);
@@ -238,7 +181,35 @@
       font-weight: 600;
     }
 
-    /* Project Cards */
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .sort-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .sort-select {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.48rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    .sort-select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Portfolio Grid */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -251,6 +222,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      text-decoration: none;
+      color: inherit;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .project-card:hover {
@@ -274,7 +247,7 @@
       position: absolute;
       top: 0.75rem;
       right: 0.75rem;
-      background: rgba(9, 10, 15, 0.82);
+      background: rgba(9, 10, 15, 0.84);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 0.3rem 0.65rem;
@@ -310,14 +283,18 @@
       font-family: var(--font-display);
       font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
     .card-desc {
       font-size: 0.88rem;
       color: var(--text-muted);
       margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .card-footer {
+    .card-metrics {
       padding-top: 0.9rem;
       border-top: 1px solid var(--border-subtle);
       display: flex;
@@ -327,144 +304,135 @@
       font-size: 0.78rem;
       color: var(--text-muted);
     }
-    .card-link {
+    .metric-pair strong {
       color: var(--text-main);
-      text-decoration: none;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
     }
-    .card-link:hover { color: var(--accent-cyan); }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 2.25rem 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .launch-arrow {
+      color: var(--accent-cyan);
+      font-weight: 600;
     }
 
-    @media (max-width: 860px) {
-      .bento-hero { grid-template-columns: 1fr; }
-      .telemetry-stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 540px) {
-      .telemetry-stack { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Header -->
-    <nav>
-      <div class="logo">
-        <span class="logo-cube"></span>
-        <span>YOURNAME.DEV</span>
-      </div>
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span>OPEN FOR COMMISSIONS</span>
-      </div>
-    </nav>
+  <!-- Sticky Clean Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <img src="./icon.png" alt="Mystifine icon" />
+        <span>Mystifine</span>
+      </a>
+    </div>
+  </header>
 
-    <!-- Bento Hero -->
-    <section class="bento-hero">
-      <div class="bento-box">
-        <div>
-          <div class="tag-row">
-            <span class="tech-tag">Luau</span>
-            <span class="tech-tag">Game Systems</span>
-            <span class="tech-tag">UI / UX</span>
-            <span class="tech-tag">Optimization</span>
-          </div>
-          <h1>Engineering performant Roblox experiences.</h1>
-          <p class="hero-sub">
-            Specialized in scalable server architecture, responsive client interfaces, and polished gameplay loops. Explore shipped titles and live player metrics below.
-          </p>
-        </div>
-        <div class="cta-group">
-          <a href="#work" class="btn-primary">View Shipped Work</a>
-          <button class="btn-secondary" id="copy-discord" data-discord="yourusername">
-            Discord: yourusername
-          </button>
-        </div>
-      </div>
+  <main class="container">
+    <!-- Short Intro Statement -->
+    <section class="intro-banner">
+      <h1>Building, deploying, and <span>scaling</span> Roblox experiences.</h1>
+      <p>End-to-end game development, systems architecture, and live-ops optimization.</p>
+    </section>
 
-      <div class="telemetry-stack">
-        <div class="stat-tile">
-          <div class="stat-header">Cumulative Visits</div>
-          <div class="stat-big" id="stat-visits">--<span>+</span></div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-header">Active Players (Live)</div>
-          <div class="stat-big" id="stat-ccu">--</div>
-        </div>
+    <!-- Accumulated Stats Cards -->
+    <section class="stats-grid" aria-label="Accumulated Portfolio Stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Visits</div>
+        <div class="stat-value" id="total-visits">--<span class="accent">+</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Players</div>
+        <div class="stat-value" id="total-ccu">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Favorites</div>
+        <div class="stat-value" id="total-favorites">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Experiences</div>
+        <div class="stat-value" id="total-games">--</div>
       </div>
     </section>
 
-    <!-- Portfolio Grid with Role Filters -->
-    <section class="work-section" id="work">
-      <div class="work-header">
-        <h2>Selected Projects</h2>
-        <div class="filter-pills" id="filter-bar">
-          <button class="filter-btn active" data-filter="ALL">All Work</button>
-        </div>
+    <!-- Filter & Sort Bar -->
+    <div class="controls-bar">
+      <div class="filter-pills" id="filter-bar">
+        <button class="filter-btn active" data-filter="ALL">All</button>
       </div>
 
-      <div class="projects-grid" id="projects-grid">
-        <!-- Cards rendered dynamically from games.json -->
+      <div class="sort-wrap">
+        <label class="sort-label" for="sort-select">Sort by</label>
+        <select class="sort-select" id="sort-select">
+          <option value="playing">Active Players</option>
+          <option value="visits">Total Visits</option>
+          <option value="favorites">Favorites</option>
+          <option value="default">Featured Order</option>
+        </select>
       </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <section class="projects-grid" id="projects-grid">
+      <!-- Cards rendered dynamically from games.json -->
     </section>
-
-    <!-- Footer -->
-    <footer>
-      <div>Built with GitHub Pages + Cloudflare Edge Cache</div>
-      <div>Roblox DevForum • X / Twitter • Discord</div>
-    </footer>
-  </div>
+  </main>
 
   <script>
-    const WORKER_URL = "https://YOUR_WORKER_URL.workers.dev";
-    let allEntries = [];
-    let statsLookup = {};
+    const WORKER_URL = "https://mystifine-roblox-stats.iverson334308400.workers.dev";
+    let gamesData = [];
+    let activeFilter = "ALL";
+    let activeSort = "playing";
 
     function formatCompact(num) {
       if (num == null || isNaN(num)) return "--";
       return Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(num);
     }
 
-    // One-click Discord username copy
-    const discordBtn = document.getElementById("copy-discord");
-    discordBtn.addEventListener("click", () => {
-      const handle = discordBtn.dataset.discord;
-      navigator.clipboard.writeText(handle);
-      const original = discordBtn.textContent;
-      discordBtn.textContent = "Copied to clipboard!";
-      setTimeout(() => { discordBtn.textContent = original; }, 2000);
-    });
+    function getMetricValue(game, metric) {
+      if (metric === "playing") return game.playing || 0;
+      if (metric === "visits") return game.visits || 0;
+      if (metric === "favorites") return game.favoritedCount || 0;
+      return 0;
+    }
 
-    function renderCards(filterRole = "ALL") {
+    function renderGrid() {
       const grid = document.getElementById("projects-grid");
-      const filtered = filterRole === "ALL"
-        ? allEntries
-        : allEntries.filter(g => (g.role || "").toUpperCase() === filterRole);
 
-      grid.innerHTML = filtered.map(entry => {
-        const live = statsLookup[String(entry.universeId)] || {};
-        const title = live.name || entry.title || "Untitled Experience";
-        const ccu = live.playing != null ? formatCompact(live.playing) : "--";
-        const visits = live.visits != null ? `${formatCompact(live.visits)} visits` : "Stats pending";
+      // 1. Filter by Roblox genre
+      let list = activeFilter === "ALL"
+        ? [...gamesData]
+        : gamesData.filter(g => (g.genre || "All").toUpperCase() === activeFilter);
+
+      // 2. Sort by selected stat
+      if (activeSort !== "default") {
+        list.sort((a, b) => getMetricValue(b, activeSort) - getMetricValue(a, activeSort));
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color: var(--text-muted);">No projects match this filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(game => {
+        const title = game.name || "Untitled Experience";
+        const genre = game.genre || "Experience";
+        const ccu = game.playing != null ? formatCompact(game.playing) : "--";
+        const visits = game.visits != null ? formatCompact(game.visits) : "--";
+        const favorites = game.favoritedCount != null ? formatCompact(game.favoritedCount) : "--";
+        const playUrl = game.rootPlaceId
+          ? `https://www.roblox.com/games/${game.rootPlaceId}`
+          : "#";
 
         return `
-          <article class="project-card">
+          <a class="project-card" href="${playUrl}" target="_blank" rel="noopener">
             <div class="card-media">
-              ${entry.thumbnail ? `<img src="${entry.thumbnail}" alt="${title}" loading="lazy">` : ""}
+              ${game.thumbnailUrl ? `<img src="${game.thumbnailUrl}" alt="${title}" loading="lazy">` : ""}
               <div class="ccu-badge">
                 <span class="ccu-dot"></span>
                 <span>${ccu} playing</span>
@@ -472,35 +440,60 @@
             </div>
             <div class="card-content">
               <div>
-                <div class="role-label">${entry.role || "Developer"}</div>
-                <h3 class="card-title">${title}</h3>
-                <p class="card-desc">${entry.description || ""}</p>
+                <div class="role-label">${genre}</div>
+                <h2 class="card-title">${title}</h2>
+                ${game.description ? `<p class="card-desc">${game.description}</p>` : ""}
               </div>
-              <div class="card-footer">
-                <span>${visits}</span>
-                <a class="card-link" href="${entry.playUrl || '#'}" target="_blank" rel="noopener">
-                  Launch ↗
-                </a>
+              <div class="card-metrics">
+                <span class="metric-pair"><strong>${visits}</strong> visits</span>
+                <span class="metric-pair"><strong>${favorites}</strong> favs</span>
+                <span class="launch-arrow">Play ↗</span>
               </div>
             </div>
-          </article>
+          </a>
         `;
       }).join("");
     }
 
-    async function loadPortfolio() {
+    async function init() {
       try {
+        // 1. Read flat array of Universe IDs from games.json
         const dbRes = await fetch("./games.json");
-        allEntries = await dbRes.json();
+        const rawList = await dbRes.json();
 
-        // Build dynamic filter pills from your unique roles in games.json
+        // Supports either ["123", "456"] or [123, 456]
+        const universeIds = rawList
+          .map(item => (typeof item === "object" ? item.universeId : item))
+          .map(id => String(id).trim())
+          .filter(Boolean);
+
+        if (universeIds.length === 0) {
+          document.getElementById("projects-grid").innerHTML =
+            `<p style="color: var(--text-muted);">Add Universe IDs to games.json to display projects.</p>`;
+          return;
+        }
+
+        // 2. Fetch all game details + thumbnails from your Cloudflare Worker
+        const statsRes = await fetch(`${WORKER_URL}?ids=${universeIds.join(",")}`);
+        const statsJson = await statsRes.json();
+        const returnedMap = {};
+        (statsJson.data || []).forEach(item => {
+          returnedMap[String(item.id)] = item;
+        });
+
+        // Preserve the exact order listed in games.json
+        gamesData = universeIds
+          .map(id => returnedMap[id])
+          .filter(Boolean);
+
+        // 3. Populate genre filter pills automatically
         const filterBar = document.getElementById("filter-bar");
-        const uniqueRoles = [...new Set(allEntries.map(g => (g.role || "").toUpperCase()).filter(Boolean))];
-        uniqueRoles.forEach(role => {
+        const genres = [...new Set(gamesData.map(g => (g.genre || "All").toUpperCase()).filter(Boolean))];
+        genres.forEach(genre => {
           const btn = document.createElement("button");
           btn.className = "filter-btn";
-          btn.dataset.filter = role;
-          btn.textContent = role;
+          btn.dataset.filter = genre;
+          btn.textContent = genre;
           filterBar.appendChild(btn);
         });
 
@@ -508,42 +501,40 @@
           if (!e.target.classList.contains("filter-btn")) return;
           document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
           e.target.classList.add("active");
-          renderCards(e.target.dataset.filter);
+          activeFilter = e.target.dataset.filter;
+          renderGrid();
         });
 
-        // Fetch live stats from Cloudflare Worker
-        const ids = allEntries.map(g => g.universeId).filter(Boolean).join(",");
-        if (ids && !WORKER_URL.includes("YOUR_WORKER_URL")) {
-          const statsRes = await fetch(`${WORKER_URL}?ids=${ids}`);
-          const statsJson = await statsRes.json();
-          (statsJson.data || []).forEach(item => {
-            statsLookup[String(item.id)] = item;
-          });
-        }
-
-        // Update hero telemetry tiles
-        let totalVisits = 0;
-        let totalCcu = 0;
-        allEntries.forEach(g => {
-          const live = statsLookup[String(g.universeId)];
-          if (live) {
-            totalVisits += live.visits || 0;
-            totalCcu += live.playing || 0;
-          }
+        document.getElementById("sort-select").addEventListener("change", (e) => {
+          activeSort = e.target.value;
+          renderGrid();
         });
 
-        document.getElementById("stat-visits").innerHTML = totalVisits ? `${formatCompact(totalVisits)}<span>+</span>` : "--";
-        document.getElementById("stat-ccu").textContent = totalCcu ? formatCompact(totalCcu) : "--";
+        // 4. Compute accumulated totals across all fetched games
+        let sumVisits = 0;
+        let sumCcu = 0;
+        let sumFavs = 0;
 
-        renderCards("ALL");
+        gamesData.forEach(game => {
+          sumVisits += game.visits || 0;
+          sumCcu += game.playing || 0;
+          sumFavs += game.favoritedCount || 0;
+        });
+
+        document.getElementById("total-visits").innerHTML = sumVisits ? `${formatCompact(sumVisits)}<span class="accent">+</span>` : "--";
+        document.getElementById("total-ccu").textContent = sumCcu ? formatCompact(sumCcu) : "--";
+        document.getElementById("total-favorites").textContent = sumFavs ? formatCompact(sumFavs) : "--";
+        document.getElementById("total-games").textContent = gamesData.length;
+
+        renderGrid();
       } catch (err) {
         document.getElementById("projects-grid").innerHTML =
-          `<p style="color: var(--text-muted);">Unable to load games.json. Ensure it is in the root folder.</p>`;
+          `<p style="color: var(--text-muted);">Unable to load portfolio data. Check games.json and your Cloudflare Worker.</p>`;
         console.error(err);
       }
     }
 
-    loadPortfolio();
+    init();
   </script>
 </body>
 </html>
