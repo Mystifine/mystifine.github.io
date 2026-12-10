@@ -1,0 +1,16 @@
+[
+  {
+    "universeId": "123456789",
+    "title": "My First Roblox Game",
+    "role": "SIMULATION",
+    "thumbnail": "https://tr.rbxcdn.com/your-thumbnail-link.jpg",
+    "playUrl": "https://www.roblox.com/games/111111111/Game-One"
+  },
+  {
+    "universeId": "987654321",
+    "title": "Obby Adventure",
+    "role": "ADVENTURE",
+    "thumbnail": "https://tr.rbxcdn.com/your-second-thumbnail.jpg",
+    "playUrl": "https://www.roblox.com/games/222222222/Game-Two"
+  }
+]
