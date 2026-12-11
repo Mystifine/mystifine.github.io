@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:39:20.763Z",
+  "updatedAt": "2026-12-11T05:50:20.401Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +22,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 173,
-      "visits": 124603,
+      "playing": 188,
+      "visits": 124691,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-08T09:15:16.135Z",
@@ -36,12 +36,13 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 14328,
+      "favoritedCount": 14339,
       "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
-      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-7da960ddfef14b24aa7bf30f59cfb088/512/512/Image/Png/noFilter"
+      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-c1d6ea29262583a3a52e3f62fe73a5fb/768/432/Image/Png/noFilter",
+      "thumbnailUpdatedAt": 1796968219528
     },
     {
       "id": 10768522184,
@@ -64,8 +65,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 11,
-      "visits": 946851,
+      "playing": 15,
+      "visits": 946865,
       "maxPlayers": 6,
       "created": "2026-09-28T23:40:45.434Z",
       "updated": "2026-12-01T00:15:33.079Z",
@@ -83,7 +84,8 @@
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
-      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-4fc87370adc84d43869ca291f33f6b68/512/512/Image/Png/noFilter"
+      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-9e7b704a80d4932173964a10d9af5f01/768/432/Image/Png/noFilter",
+      "thumbnailUpdatedAt": 1796968219528
     }
   ]
 }
