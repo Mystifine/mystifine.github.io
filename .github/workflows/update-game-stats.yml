@@ -1,4 +1,4 @@
-name: Update Roblox Stats
+name: Update Roblox Game Stats
 
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
           node-version: "20"
 
       - name: Fetch Roblox stats
-        run: node .github/scripts/update-stats.mjs
+        run: node .github/scripts/update-game-stats.mjs
 
       - name: Commit stats.json if changed
         run: |
