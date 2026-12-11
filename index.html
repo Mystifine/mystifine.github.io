@@ -384,7 +384,6 @@
   </main>
 
   <script>
-    const WORKER_URL = "https://mystifine-roblox-stats.iverson334308400.workers.dev";
     let gamesData = [];
     let activeFilter = "ALL";
     let activeSort = "playing";
@@ -474,8 +473,12 @@
         }
 
         // 2. Fetch all game details + thumbnails from your Cloudflare Worker
-        const statsRes = await fetch(`${WORKER_URL}?ids=${universeIds.join(",")}`);
+        const statsRes = await fetch(`./stats.json?t=${Date.now()}`);
+        if (!statsRes.ok) throw new Error(`HTTP ${statsRes.status}`);
         const statsJson = await statsRes.json();
+        if (!Array.isArray(statsJson.data) || statsJson.data.length === 0) {
+          throw new Error("stats.json has no game data");
+        }
         const returnedMap = {};
         (statsJson.data || []).forEach(item => {
           returnedMap[String(item.id)] = item;
