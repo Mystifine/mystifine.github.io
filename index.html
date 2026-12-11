@@ -403,10 +403,10 @@
     function renderGrid() {
       const grid = document.getElementById("projects-grid");
 
-      // 1. Filter by Roblox genre
+      // 1. Filter by tag
       let list = activeFilter === "ALL"
         ? [...gamesData]
-        : gamesData.filter(g => (g.genre || "All").toUpperCase() === activeFilter);
+        : gamesData.filter(g => g.tags.some(t => t.toUpperCase() === activeFilter));
 
       // 2. Sort by selected stat
       if (activeSort !== "default") {
@@ -420,7 +420,9 @@
 
       grid.innerHTML = list.map(game => {
         const title = game.name || "Untitled Experience";
-        const genre = game.genre || "Experience";
+        const tagsHtml = game.tags.length > 0
+          ? `<div class="role-label">${game.tags.join(" · ")}</div>`
+          : "";
         const ccu = game.playing != null ? formatCompact(game.playing) : "--";
         const visits = game.visits != null ? formatCompact(game.visits) : "--";
         const favorites = game.favoritedCount != null ? formatCompact(game.favoritedCount) : "--";
@@ -439,7 +441,7 @@
             </div>
             <div class="card-content">
               <div>
-                <div class="role-label">${genre}</div>
+                ${tagsHtml}
                 <h2 class="card-title">${title}</h2>
                 ${game.description ? `<p class="card-desc">${game.description}</p>` : ""}
               </div>
@@ -456,47 +458,72 @@
 
     async function init() {
       try {
-        // 1. Read flat array of Universe IDs from games.json
+        // 1. Read Universe IDs and optional tags from games.json
         const dbRes = await fetch("./games.json");
         const rawList = await dbRes.json();
 
-        // Supports either ["123", "456"] or [123, 456]
-        const universeIds = rawList
-          .map(item => (typeof item === "object" ? item.universeId : item))
-          .map(id => String(id).trim())
+        const entries = rawList
+          .map(item => {
+            if (typeof item === "object" && item !== null) {
+              const id = String(item.universeId ?? "").trim();
+              const rawTags = Array.isArray(item.tags)
+                ? item.tags
+                : (typeof item.tag === "string" ? [item.tag] : []);
+              const tags = rawTags.map(t => String(t).trim()).filter(Boolean);
+              return id ? { id, tags } : null;
+            }
+            const id = String(item ?? "").trim();
+            return id ? { id, tags: [] } : null;
+          })
           .filter(Boolean);
 
-        if (universeIds.length === 0) {
+        if (entries.length === 0) {
           document.getElementById("projects-grid").innerHTML =
             `<p style="color: var(--text-muted);">Add Universe IDs to games.json to display projects.</p>`;
           return;
         }
 
-        // 2. Fetch all game details + thumbnails from your Cloudflare Worker
+        // 2. Fetch all game details + thumbnails from stats.json
         const statsRes = await fetch(`./stats.json?t=${Date.now()}`);
         if (!statsRes.ok) throw new Error(`HTTP ${statsRes.status}`);
         const statsJson = await statsRes.json();
         if (!Array.isArray(statsJson.data) || statsJson.data.length === 0) {
           throw new Error("stats.json has no game data");
         }
+
         const returnedMap = {};
-        (statsJson.data || []).forEach(item => {
+        statsJson.data.forEach(item => {
           returnedMap[String(item.id)] = item;
         });
 
-        // Preserve the exact order listed in games.json
-        gamesData = universeIds
-          .map(id => returnedMap[id])
+        // Preserve the exact order listed in games.json and attach optional tags
+        gamesData = entries
+          .map(({ id, tags }) => {
+            const game = returnedMap[id];
+            return game ? { ...game, tags } : null;
+          })
           .filter(Boolean);
 
-        // 3. Populate genre filter pills automatically
+        // 3. Populate tag filter pills automatically (skipping games with no tags)
         const filterBar = document.getElementById("filter-bar");
-        const genres = [...new Set(gamesData.map(g => (g.genre || "All").toUpperCase()).filter(Boolean))];
-        genres.forEach(genre => {
+        const uniqueTags = [];
+        const seenTags = new Set();
+
+        gamesData.forEach(g => {
+          g.tags.forEach(tag => {
+            const upper = tag.toUpperCase();
+            if (upper !== "ALL" && !seenTags.has(upper)) {
+              seenTags.add(upper);
+              uniqueTags.push(tag);
+            }
+          });
+        });
+
+        uniqueTags.forEach(tag => {
           const btn = document.createElement("button");
           btn.className = "filter-btn";
-          btn.dataset.filter = genre;
-          btn.textContent = genre;
+          btn.dataset.filter = tag.toUpperCase();
+          btn.textContent = tag;
           filterBar.appendChild(btn);
         });
 
@@ -532,7 +559,7 @@
         renderGrid();
       } catch (err) {
         document.getElementById("projects-grid").innerHTML =
-          `<p style="color: var(--text-muted);">Unable to load portfolio data. Check games.json and your Cloudflare Worker.</p>`;
+          `<p style="color: var(--text-muted);">Unable to load portfolio data. Check games.json and stats.json.</p>`;
         console.error(err);
       }
     }
