@@ -1,0 +1,89 @@
+{
+  "updatedAt": "2026-12-11T05:39:20.763Z",
+  "data": [
+    {
+      "id": 10774431049,
+      "rootPlaceId": 133438764126978,
+      "name": "[🎅🏻W11] +1 Demon Lord Evolution",
+      "description": "Train your power, collect the souls of the weak and evolve into a Demon Lord!\n\n🎁 CODES: BOSSHUNTER, TICKETRUSH, DUNGEONBREAK, POTIONPACK, SHADOWARMY\n\n🖱️ Click to gain +1 EXP!\n⚔️ Unlock powerful arts, each stronger than the last!\n🌀 Harvest Souls and climb the leaderboards!\n🥚 Hatch pets for powerful boosts!\n🪬 EVOLVE to become even stronger with new forms!\n📈 Level up and grow stronger with every hit!\n👥 Play with friends for +10% EXP each!\n\n👍 Like and ⭐ Favorite the game for updates!\n\nPremium users get +10% EXP!\nGroup members get 10% EXP!",
+      "sourceName": null,
+      "sourceDescription": null,
+      "creator": {
+        "id": 15005858,
+        "name": "Quickmade Studios",
+        "type": "Group",
+        "isRNVAccount": false,
+        "hasVerifiedBadge": false
+      },
+      "price": null,
+      "allowedGearGenres": [
+        "All"
+      ],
+      "allowedGearCategories": [],
+      "isGenreEnforced": false,
+      "copyingAllowed": false,
+      "playing": 173,
+      "visits": 124603,
+      "maxPlayers": 12,
+      "created": "2026-11-02T23:22:28.549Z",
+      "updated": "2026-12-08T09:15:16.135Z",
+      "studioAccessToApisAllowed": false,
+      "createVipServersAllowed": false,
+      "universeAvatarType": "MorphToR15",
+      "genre": "All",
+      "genre_l1": "Simulation",
+      "genre_l2": "Incremental Simulator",
+      "untranslated_genre_l1": "simulation",
+      "isAllGenre": true,
+      "isFavoritedByUser": false,
+      "favoritedCount": 14328,
+      "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
+      "isContentRestricted": false,
+      "isOfficiallyLicensed": false,
+      "isCommunityLicensed": false,
+      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-7da960ddfef14b24aa7bf30f59cfb088/512/512/Image/Png/noFilter"
+    },
+    {
+      "id": 10768522184,
+      "rootPlaceId": 134563097817671,
+      "name": "[🎅] Arise Shadows ",
+      "description": "⚔️ Welcome, Hunter! Your hunt begins now.\n\nHow to play:\n🌀 Enter gates and explore dangerous dungeons!\n🗡️ Battle monsters with your dagger and powerful skills\n🖤 Arise defeated enemies to build your shadow army\n👑 Summon commanders to fight by your side\n💰 Let your shadows roam and earn money\n🏠 Expand and upgrade your headquarters\n👹 Defeat the dungeon boss and return home stronger!\n\nHow powerful can your shadow army become?\n\nPremium Users get +10% money\n\nJoin the group and community server for codes!",
+      "sourceName": null,
+      "sourceDescription": null,
+      "creator": {
+        "id": 15005858,
+        "name": "Quickmade Studios",
+        "type": "Group",
+        "isRNVAccount": false,
+        "hasVerifiedBadge": false
+      },
+      "price": null,
+      "allowedGearGenres": [
+        "All"
+      ],
+      "allowedGearCategories": [],
+      "isGenreEnforced": false,
+      "copyingAllowed": false,
+      "playing": 11,
+      "visits": 946851,
+      "maxPlayers": 6,
+      "created": "2026-09-28T23:40:45.434Z",
+      "updated": "2026-12-01T00:15:33.079Z",
+      "studioAccessToApisAllowed": false,
+      "createVipServersAllowed": false,
+      "universeAvatarType": "MorphToR15",
+      "genre": "All",
+      "genre_l1": "Simulation",
+      "genre_l2": "Incremental Simulator",
+      "untranslated_genre_l1": "simulation",
+      "isAllGenre": true,
+      "isFavoritedByUser": false,
+      "favoritedCount": 23629,
+      "canonicalUrlPath": "/games/134563097817671/Arise-Shadows",
+      "isContentRestricted": false,
+      "isOfficiallyLicensed": false,
+      "isCommunityLicensed": false,
+      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-4fc87370adc84d43869ca291f33f6b68/512/512/Image/Png/noFilter"
+    }
+  ]
+}
