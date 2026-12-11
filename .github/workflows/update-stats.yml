@@ -2,7 +2,7 @@ name: Update Roblox Stats
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*7,37 * * * *"
   push:
     paths:
       - "games.json"
