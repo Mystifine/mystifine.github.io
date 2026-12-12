@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T07:30:32.411Z",
+  "updatedAt": "2026-12-12T08:00:31.390Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +22,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 279,
-      "visits": 143452,
+      "playing": 261,
+      "visits": 143819,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-12T06:29:22.998Z",
@@ -36,7 +36,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 16173,
+      "favoritedCount": 16209,
       "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
@@ -65,8 +65,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 18,
-      "visits": 948947,
+      "playing": 26,
+      "visits": 948980,
       "maxPlayers": 6,
       "created": "2026-09-28T23:40:45.434Z",
       "updated": "2026-12-01T00:15:33.079Z",
@@ -79,7 +79,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 23716,
+      "favoritedCount": 23717,
       "canonicalUrlPath": "/games/134563097817671/Arise-Shadows",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
@@ -108,8 +108,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 1268,
-      "visits": 5494118,
+      "playing": 1219,
+      "visits": 5496655,
       "maxPlayers": 7,
       "created": "2026-10-18T20:50:21.731Z",
       "updated": "2026-12-12T07:10:17.391Z",
@@ -122,13 +122,13 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 143445,
+      "favoritedCount": 143500,
       "canonicalUrlPath": "/games/82505988558777/Shoot-to-Steal-an-Egg",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-568566da01c9cf2864bcbe71add41dd2/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1796975145713
+      "thumbnailUpdatedAt": 1797062431114
     }
   ]
 }
