@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:00:33.221Z",
+  "updatedAt": "2026-12-16T08:30:39.303Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +22,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 186,
-      "visits": 201123,
+      "playing": 166,
+      "visits": 201386,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-12T06:29:22.998Z",
@@ -36,7 +36,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 21039,
+      "favoritedCount": 21060,
       "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
@@ -66,7 +66,7 @@
       "isGenreEnforced": false,
       "copyingAllowed": false,
       "playing": 6,
-      "visits": 955702,
+      "visits": 955724,
       "maxPlayers": 6,
       "created": "2026-09-28T23:40:45.434Z",
       "updated": "2026-12-01T00:15:33.079Z",
@@ -79,7 +79,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 23954,
+      "favoritedCount": 23955,
       "canonicalUrlPath": "/games/134563097817671/Arise-Shadows",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
@@ -108,8 +108,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 637,
-      "visits": 5850959,
+      "playing": 593,
+      "visits": 5852131,
       "maxPlayers": 7,
       "created": "2026-10-18T20:50:21.731Z",
       "updated": "2026-12-16T00:15:49.89Z",
@@ -122,13 +122,13 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 151778,
+      "favoritedCount": 151814,
       "canonicalUrlPath": "/games/82505988558777/Shoot-to-Steal-an-Egg",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-568566da01c9cf2864bcbe71add41dd2/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797323431452
+      "thumbnailUpdatedAt": 1797409839181
     }
   ]
 }
