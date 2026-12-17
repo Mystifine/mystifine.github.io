@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:00:31.868Z",
+  "updatedAt": "2026-12-17T07:30:37.132Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +22,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 162,
-      "visits": 213881,
+      "playing": 148,
+      "visits": 214103,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-12T06:29:22.998Z",
@@ -36,13 +36,13 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 22001,
+      "favoritedCount": 22013,
       "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-c1d6ea29262583a3a52e3f62fe73a5fb/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797404434547
+      "thumbnailUpdatedAt": 1797492636819
     },
     {
       "id": 10768522184,
@@ -65,8 +65,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 8,
-      "visits": 956708,
+      "playing": 5,
+      "visits": 956722,
       "maxPlayers": 6,
       "created": "2026-09-28T23:40:45.434Z",
       "updated": "2026-12-01T00:15:33.079Z",
@@ -85,7 +85,7 @@
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-9e7b704a80d4932173964a10d9af5f01/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797404434547
+      "thumbnailUpdatedAt": 1797492636819
     },
     {
       "id": 10771804965,
@@ -108,8 +108,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 563,
-      "visits": 5902380,
+      "playing": 588,
+      "visits": 5903474,
       "maxPlayers": 7,
       "created": "2026-10-18T20:50:21.731Z",
       "updated": "2026-12-16T00:15:49.89Z",
@@ -122,7 +122,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 152961,
+      "favoritedCount": 152989,
       "canonicalUrlPath": "/games/82505988558777/Shoot-to-Steal-an-Egg",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
