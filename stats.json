@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:00:44.746Z",
+  "updatedAt": "2026-12-18T21:03:04.319Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +22,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 180,
-      "visits": 231642,
+      "playing": 182,
+      "visits": 231650,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-12T06:29:22.998Z",
@@ -108,8 +108,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 311,
-      "visits": 5980665,
+      "playing": 316,
+      "visits": 5980705,
       "maxPlayers": 7,
       "created": "2026-10-18T20:50:21.731Z",
       "updated": "2026-12-18T20:35:25.532Z",
@@ -122,7 +122,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 154805,
+      "favoritedCount": 154808,
       "canonicalUrlPath": "/games/82505988558777/Shoot-to-Steal-an-Egg",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
