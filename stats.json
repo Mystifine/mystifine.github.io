@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T07:00:47.832Z",
+  "updatedAt": "2026-12-18T07:30:39.867Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +22,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 128,
-      "visits": 225399,
+      "playing": 146,
+      "visits": 225577,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-12T06:29:22.998Z",
@@ -36,13 +36,13 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 22681,
+      "favoritedCount": 22686,
       "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-c1d6ea29262583a3a52e3f62fe73a5fb/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797492636819
+      "thumbnailUpdatedAt": 1797579039549
     },
     {
       "id": 10768522184,
@@ -65,8 +65,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 10,
-      "visits": 957694,
+      "playing": 9,
+      "visits": 957721,
       "maxPlayers": 6,
       "created": "2026-09-28T23:40:45.434Z",
       "updated": "2026-12-01T00:15:33.079Z",
@@ -79,13 +79,13 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 24024,
+      "favoritedCount": 24025,
       "canonicalUrlPath": "/games/134563097817671/Arise-Shadows",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-9e7b704a80d4932173964a10d9af5f01/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797492636819
+      "thumbnailUpdatedAt": 1797579039549
     },
     {
       "id": 10771804965,
@@ -108,8 +108,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 592,
-      "visits": 5952178,
+      "playing": 565,
+      "visits": 5953347,
       "maxPlayers": 7,
       "created": "2026-10-18T20:50:21.731Z",
       "updated": "2026-12-17T21:21:01.639Z",
@@ -122,7 +122,7 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 154165,
+      "favoritedCount": 154198,
       "canonicalUrlPath": "/games/82505988558777/Shoot-to-Steal-an-Egg",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
