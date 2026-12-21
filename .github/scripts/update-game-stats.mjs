@@ -58,17 +58,30 @@ const universeIds = rawList
   .map((id) => String(id).trim())
   .filter(Boolean);
 
+// Optional manual peak seeds: { "universeId": "...", "peakCcu": 12345 } in games.json
+// (e.g. the all-time peak from the Creator Dashboard, which the public API doesn't expose).
+const manualPeaks = {};
+for (const item of rawList) {
+  if (item && typeof item === "object" && Number(item.peakCcu) > 0) {
+    manualPeaks[String(item.universeId).trim()] = Number(item.peakCcu);
+  }
+}
+
 if (universeIds.length === 0) {
   console.log("No universeIds in games.json; skipping.");
   process.exit(0);
 }
 
 const prevMap = {};
+let prevPeakTotal = { value: 0, at: null };
 if (fs.existsSync("stats.json")) {
   try {
     const prevJson = JSON.parse(fs.readFileSync("stats.json", "utf8"));
     for (const item of prevJson.data || []) {
       prevMap[String(item.id)] = item;
+    }
+    if (Number(prevJson.peakTotalPlaying) > 0) {
+      prevPeakTotal = { value: Number(prevJson.peakTotalPlaying), at: prevJson.peakTotalPlayingAt || null };
     }
   } catch {
     console.warn("Could not parse existing stats.json; starting fresh.");
@@ -142,10 +155,22 @@ const merged = universeIds
     const game = freshGamesMap[id] || prevMap[id];
     if (!game) return null;
     const thumb = thumbCache[id];
+    const prev = prevMap[id];
+    const isLive = Boolean(freshGamesMap[id]);
+    const current = isLive ? Number(game.playing) || 0 : 0;
+    const prevPeak = Number(prev?.peakPlaying) || 0;
+    const manualPeak = manualPeaks[id] || 0;
+    const peakPlaying = Math.max(prevPeak, manualPeak, current);
+    const peakPlayingAt =
+      current >= peakPlaying && current > prevPeak && current >= manualPeak
+        ? new Date(now).toISOString()
+        : prev?.peakPlayingAt ?? null;
     return {
       ...game,
-      thumbnailUrl: thumb?.url ?? prevMap[id]?.thumbnailUrl ?? null,
-      thumbnailUpdatedAt: thumb?.updatedAt ?? prevMap[id]?.thumbnailUpdatedAt ?? 0,
+      thumbnailUrl: thumb?.url ?? prev?.thumbnailUrl ?? null,
+      thumbnailUpdatedAt: thumb?.updatedAt ?? prev?.thumbnailUpdatedAt ?? 0,
+      peakPlaying,
+      peakPlayingAt,
     };
   })
   .filter(Boolean);
@@ -154,9 +179,28 @@ if (merged.length === 0) {
   throw new Error("No game data available; keeping existing stats.json.");
 }
 
+// 5. Portfolio-wide peak: highest combined concurrent players seen in one snapshot.
+//    A single game's peak is also a valid lower bound for the combined peak.
+const currentTotal = merged.reduce((sum, g) => sum + (freshGamesMap[String(g.id)] ? Number(g.playing) || 0 : 0), 0);
+const maxSinglePeak = Math.max(0, ...merged.map((g) => g.peakPlaying || 0));
+let peakTotalPlaying = prevPeakTotal.value;
+let peakTotalPlayingAt = prevPeakTotal.at;
+if (currentTotal > peakTotalPlaying) {
+  peakTotalPlaying = currentTotal;
+  peakTotalPlayingAt = new Date(now).toISOString();
+}
+if (maxSinglePeak > peakTotalPlaying) {
+  peakTotalPlaying = maxSinglePeak;
+  peakTotalPlayingAt = merged.find((g) => g.peakPlaying === maxSinglePeak)?.peakPlayingAt ?? peakTotalPlayingAt;
+}
+
 fs.writeFileSync(
   "stats.json",
-  JSON.stringify({ updatedAt: new Date().toISOString(), data: merged }, null, 2) + "\n"
+  JSON.stringify(
+    { updatedAt: new Date().toISOString(), peakTotalPlaying, peakTotalPlayingAt, data: merged },
+    null,
+    2
+  ) + "\n"
 );
 console.log(
   `Updated stats.json: ${merged.length} games (${idsNeedingThumbs.length} thumbnails refreshed).`

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-variant="b">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,564 +7,547 @@
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+  </script>
   <style>
+    /* =========================================================
+       Shared tokens
+       ========================================================= */
+    :root, [data-theme="light"] {
+      --bg-base: #eef1f6;
+      --bg-glow: rgba(56, 189, 248, 0.10);
+      --bg-surface: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.85);
+      --bg-media: #e2e8f0;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 18px 40px rgba(15, 23, 42, 0.14);
+      --accent: #0369a1;
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --text-main: #0f172a;
+      --text-muted: #556070;
+      --ink: #0f172a;
+
+      --c-blue: #0369a1;  --c-violet: #7c3aed;  --c-green: #047857;  --c-amber: #b45309;  --c-rose: #be123c;
+      --w-building: linear-gradient(90deg, #0284c7, #2563eb);
+      --w-deploying: linear-gradient(90deg, #7c3aed, #c026d3);
+      --w-scaling: linear-gradient(90deg, #059669, #0d9488);
+      --w-investing: linear-gradient(90deg, #d97706, #e11d48);
+    }
+    [data-theme="dark"] {
+      --bg-base: #0b0d14;
+      --bg-glow: rgba(56, 189, 248, 0.07);
+      --bg-surface: #161a26;
+      --bg-header: rgba(11, 13, 20, 0.85);
+      --bg-media: #1e2333;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.3);
+      --accent: #38bdf8;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.10);
+      --text-main: #f1f5f9;
+      --text-muted: #9aa4b2;
+      --ink: #000000;
+
+      --c-blue: #38bdf8;  --c-violet: #a78bfa;  --c-green: #34d399;  --c-amber: #fbbf24;  --c-rose: #fb7185;
+      --w-building: linear-gradient(90deg, #38bdf8, #60a5fa);
+      --w-deploying: linear-gradient(90deg, #a78bfa, #e879f9);
+      --w-scaling: linear-gradient(90deg, #34d399, #2dd4bf);
+      --w-investing: linear-gradient(90deg, #fbbf24, #fb7185);
+    }
     :root {
-      --bg-base: #090a0f;
-      --bg-surface: #11131c;
-      --bg-surface-hover: #171a26;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(56, 189, 248, 0.35);
-      --accent-cyan: #38bdf8;
-      --accent-emerald: #10b981;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --font-display: 'Space Grotesk', sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
       --font-sans: 'Inter', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.07) 0%, transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+      background: radial-gradient(ellipse 80% 40% at 50% 0%, var(--bg-glow), transparent 70%), var(--bg-base);
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-    /* Sticky Clean Header */
+    /* ---------- Header ---------- */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(9, 10, 15, 0.82);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
     .header-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      max-width: 1160px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-main);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: -0.025em;
+      display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em;
     }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border-subtle);
+    .brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .header-link {
+      font-size: 0.88rem; font-weight: 500; color: var(--text-muted); text-decoration: none; padding: 0.4rem 0.5rem;
     }
+    .header-link:hover { color: var(--text-main); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--bg-surface); color: var(--text-main);
+      border: 1px solid var(--border-subtle); border-radius: 999px;
+      padding: 0.42rem 0.85rem 0.42rem 0.6rem;
+      font: 600 0.82rem var(--font-sans); cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--border-strong); }
+    .theme-toggle svg { width: 17px; height: 17px; }
+    .theme-toggle .icon-sun { display: none; color: #fbbf24; }
+    .theme-toggle .icon-moon { color: #6366f1; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 2.25rem 1.5rem 5rem;
-    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
 
-    /* Compact Intro Banner */
-    .intro-banner {
-      margin-bottom: 2rem;
-      max-width: 680px;
-    }
+    /* ---------- Hero ---------- */
+    .intro-banner { margin-bottom: 2rem; max-width: 760px; }
     .intro-banner h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 0.5rem;
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 0.6rem;
     }
-    .intro-banner h1 span {
-      color: var(--accent-cyan);
-    }
-    .intro-banner p {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-    }
+    .w { background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .w-building { background-image: var(--w-building); }
+    .w-deploying { background-image: var(--w-deploying); }
+    .w-scaling { background-image: var(--w-scaling); }
+    .w-investing { background-image: var(--w-investing); }
+    .intro-banner p { font-size: 1rem; color: var(--text-muted); }
 
-    /* Accumulated Stats Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.15rem;
-      margin-bottom: 3rem;
+    /* ---------- Stats (base) ---------- */
+    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2.75rem; }
+    .stat {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      padding: 1.25rem 1.35rem; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column;
     }
-    .stat-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 1.5rem 1.65rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease;
-    }
-    .stat-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-    .stat-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
+    .stat-label { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.35rem; }
     .stat-value {
-      font-family: var(--font-display);
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-      line-height: 1.1;
+      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.1;
     }
-    .stat-value .accent {
-      color: var(--accent-cyan);
-    }
+    .stat-sub { margin-top: 0.4rem; font-size: 0.76rem; color: var(--text-muted); }
+    .stat.peak { border-color: color-mix(in srgb, var(--amber) 40%, transparent); background: linear-gradient(var(--amber-soft), var(--amber-soft)), var(--bg-surface); }
+    .stat.peak .stat-value { color: var(--amber); }
 
-    /* Portfolio Controls (Filter + Sort) */
-    .controls-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.15rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .filter-pills {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn:hover {
-      color: var(--text-main);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-    .filter-btn.active {
-      background: var(--text-main);
-      color: var(--bg-base);
-      border-color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .sort-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .sort-label {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .sort-select {
-      background: var(--bg-surface);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 0.48rem 0.85rem;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      outline: none;
-    }
-    .sort-select:focus {
-      border-color: var(--accent-cyan);
-    }
-
-    /* Portfolio Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1.35rem;
-    }
-    .project-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-glow);
-      background: var(--bg-surface-hover);
-    }
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #181b28;
-      overflow: hidden;
-    }
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .ccu-badge {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      background: rgba(9, 10, 15, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.3rem 0.65rem;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .ccu-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-    }
-    .card-content {
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-    }
-    .role-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-cyan);
-      margin-bottom: 0.35rem;
-    }
-    .card-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-    }
-    .card-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    /* ---------- Controls ---------- */
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
       margin-bottom: 1.25rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
-    .card-metrics {
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
+    .section-head h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .controls { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .filter-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .filter-pills[hidden] { display: none; }
+    .filter-btn {
+      background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-subtle);
+      padding: 0.4rem 0.9rem; border-radius: 999px; font: 500 0.82rem var(--font-sans); cursor: pointer;
     }
-    .metric-pair strong {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-    .launch-arrow {
-      color: var(--accent-cyan);
-      font-weight: 600;
+    .filter-btn:hover { color: var(--text-main); border-color: var(--border-strong); }
+    .filter-btn.active { color: var(--text-main); border-color: var(--text-main); font-weight: 600; }
+    .sort-wrap { display: flex; align-items: center; gap: 0.5rem; }
+    .sort-label { font-size: 0.84rem; color: var(--text-muted); }
+    .sort-select {
+      background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 0.45rem 0.8rem; font: 500 0.84rem var(--font-sans); cursor: pointer;
     }
 
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    /* ---------- Cards (base) ---------- */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; }
+    .project-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; text-decoration: none;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    @media (max-width: 520px) {
-      .stats-grid { grid-template-columns: 1fr; }
+    .project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .card-media { position: relative; aspect-ratio: 16 / 9; background: var(--bg-media); overflow: hidden; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-media img.failed { visibility: hidden; }
+    .media-badges {
+      position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.7rem;
+      display: flex; justify-content: space-between; gap: 0.5rem; pointer-events: none;
     }
+    .badge {
+      background: rgba(9, 10, 15, 0.78); color: #f3f4f6;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.28rem 0.6rem; border-radius: 8px; font-size: 0.76rem; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 0.38rem; white-space: nowrap;
+    }
+    .badge strong { font-weight: 700; }
+    .badge.peak { color: #fcd34d; border-color: rgba(251, 191, 36, 0.4); }
+    .badge.live { margin-left: auto; }
+    .ccu-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+    .card-content { padding: 1.2rem 1.35rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .card-tag { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+    .card-title { font-family: var(--font-display); font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
+    .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; }
+    .card-metrics {
+      margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle);
+      display: flex; align-items: center; gap: 1.25rem; font-size: 0.84rem; color: var(--text-muted);
+    }
+    .card-metrics strong { color: var(--text-main); font-weight: 600; }
+    .play { margin-left: auto; color: var(--accent); font-weight: 600; }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      margin-top: 3.5rem; padding: 2rem; border-radius: var(--radius);
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .contact h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+    .contact p { color: var(--text-muted); max-width: 46ch; }
+    .contact-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; cursor: pointer;
+      padding: 0.7rem 1.15rem; border-radius: 12px; font: 600 0.92rem var(--font-sans);
+      border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main);
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-primary { background: var(--text-main); color: var(--bg-base); border-color: var(--text-main); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn svg { width: 17px; height: 17px; }
+
+    footer { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem 2.5rem; font-size: 0.82rem; color: var(--text-muted); }
+
+    /* =========================================================
+       Spotlight layout: stats strip + featured top game
+       ========================================================= */
+    [data-variant="b"] .stats-grid {
+      gap: 0; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    [data-variant="b"] .stat {
+      background: none; border: 0; border-radius: 0; box-shadow: none;
+      border-left: 1px solid var(--border-subtle); padding: 1.2rem 1.4rem;
+    }
+    [data-variant="b"] .stat:first-child { border-left: 0; }
+    [data-variant="b"] .stat.peak { background: var(--amber-soft); }
+    [data-variant="b"] .projects-grid { grid-template-columns: repeat(3, 1fr); }
+    [data-variant="b"] .project-card.featured { grid-column: 1 / -1; flex-direction: row; }
+    [data-variant="b"] .project-card.featured .card-media { flex: 0 0 58%; aspect-ratio: auto; min-height: 320px; }
+    [data-variant="b"] .project-card.featured .card-content { padding: 1.8rem 2rem; justify-content: center; }
+    [data-variant="b"] .project-card.featured .card-title { font-size: 1.9rem; letter-spacing: -0.025em; }
+    [data-variant="b"] .project-card.featured .card-desc { font-size: 1.02rem; margin-bottom: 1.5rem; }
+    [data-variant="b"] .project-card.featured .card-metrics { margin-top: 0; font-size: 0.92rem; }
+    [data-variant="b"] .contact { background: none; box-shadow: none; border-width: 1px 0 0; border-radius: 0; padding: 2.25rem 0 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1040px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      [data-variant="b"] .stat:nth-child(4) { border-left: 0; }
+      [data-variant="b"] .stat:nth-child(n+4) { border-top: 1px solid var(--border-subtle); }
+      [data-variant="b"] .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .projects-grid, [data-variant="b"] .projects-grid { grid-template-columns: 1fr; }
+      [data-variant="b"] .project-card.featured { flex-direction: column; }
+      [data-variant="b"] .project-card.featured .card-media { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+      [data-variant="b"] .project-card.featured .card-content { padding: 1.2rem 1.35rem 1.25rem; }
+      [data-variant="b"] .project-card.featured .card-title { font-size: 1.45rem; }
+      .contact { padding: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .stat { padding: 1rem 1.05rem; }
+      .stat-value { font-size: 1.6rem; }
+      .stat.peak { grid-column: 1 / -1; }
+      [data-variant="b"] .stat { border-left: 0; border-top: 1px solid var(--border-subtle); }
+      [data-variant="b"] .stat:nth-child(even) { border-left: 1px solid var(--border-subtle); }
+      [data-variant="b"] .stat:nth-child(-n+2) { border-top: 0; }
+      [data-variant="b"] .stat.peak { order: -1; border-left: 0; border-top: 0; border-bottom: 1px solid var(--border-subtle); }
+      [data-variant="b"] .stat:nth-child(1), [data-variant="b"] .stat:nth-child(2) { border-top: 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .controls { width: 100%; justify-content: space-between; }
+      .header-link { display: none; }
+    }
+    @media (max-width: 420px) {
+      .theme-toggle .toggle-text { display: none; }
+      .theme-toggle { padding: 0.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
   </style>
 </head>
 <body>
 
-  <!-- Sticky Clean Header -->
   <header>
     <div class="header-inner">
       <a href="#" class="brand">
-        <img src="./icon.png" alt="Mystifine icon" />
+        <img src="./icon.png" alt="" width="34" height="34" />
         <span>Mystifine</span>
       </a>
+      <div class="header-actions">
+        <a class="header-link" href="#games">Games</a>
+        <a class="header-link" href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span class="toggle-text">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Short Intro Statement -->
     <section class="intro-banner">
-      <h1>Building, deploying, and <span>scaling</span> Roblox experiences.</h1>
+      <h1><span class="w w-building">Building</span>, <span class="w w-deploying">deploying</span>, <span class="w w-scaling">scaling</span>, and <span class="w w-investing">investing</span> in Roblox experiences.</h1>
       <p>End-to-end game development, systems architecture, and live-ops optimization.</p>
     </section>
 
-    <!-- Accumulated Stats Cards -->
-    <section class="stats-grid" aria-label="Accumulated Portfolio Stats">
-      <div class="stat-card">
-        <div class="stat-label">Total Visits</div>
-        <div class="stat-value" id="total-visits">--<span class="accent">+</span></div>
+    <section class="stats-grid" aria-label="Portfolio totals">
+      <div class="stat">
+        <div class="stat-label">Total visits</div>
+        <div class="stat-value" id="total-visits">--</div>
+        <div class="stat-sub">All time</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Active Players</div>
+      <div class="stat">
+        <div class="stat-label">Playing now</div>
         <div class="stat-value" id="total-ccu">--</div>
+        <div class="stat-sub" id="updated-ago">Live</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Favorites</div>
+      <div class="stat peak">
+        <div class="stat-label">Peak CCU</div>
+        <div class="stat-value" id="peak-ccu">--</div>
+        <div class="stat-sub" id="peak-ccu-sub">Combined, all games</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Favorites</div>
         <div class="stat-value" id="total-favorites">--</div>
+        <div class="stat-sub">All time</div>
       </div>
-      <div class="stat-card">
+      <div class="stat">
         <div class="stat-label">Experiences</div>
         <div class="stat-value" id="total-games">--</div>
+        <div class="stat-sub">Live on Roblox</div>
       </div>
     </section>
 
-    <!-- Filter & Sort Bar -->
-    <div class="controls-bar">
-      <div class="filter-pills" id="filter-bar">
-        <button class="filter-btn active" data-filter="ALL">All</button>
+    <section id="games">
+      <div class="section-head">
+        <h2>Games</h2>
+        <div class="controls">
+          <div class="filter-pills" id="filter-bar" hidden>
+            <button class="filter-btn active" data-filter="ALL">All</button>
+          </div>
+          <div class="sort-wrap">
+            <label class="sort-label" for="sort-select">Sort by</label>
+            <select class="sort-select" id="sort-select">
+              <option value="playing">Playing now</option>
+              <option value="peak">Peak CCU</option>
+              <option value="visits">Total visits</option>
+              <option value="favorites">Favorites</option>
+              <option value="default">Featured order</option>
+            </select>
+          </div>
+        </div>
       </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
 
-      <div class="sort-wrap">
-        <label class="sort-label" for="sort-select">Sort by</label>
-        <select class="sort-select" id="sort-select">
-          <option value="playing">Active Players</option>
-          <option value="visits">Total Visits</option>
-          <option value="favorites">Favorites</option>
-          <option value="default">Featured Order</option>
-        </select>
+    <section class="contact" id="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Open to collaborations, partnerships and investment opportunities.</p>
       </div>
-    </div>
-
-    <!-- Portfolio Grid -->
-    <section class="projects-grid" id="projects-grid">
-      <!-- Cards rendered dynamically from games.json -->
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:mystifine.business@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          mystifine.business@gmail.com
+        </a>
+        <button class="btn" id="copy-email" type="button" data-email="mystifine.business@gmail.com">Copy email</button>
+      </div>
     </section>
   </main>
 
+  <footer>© <span id="year">2026</span> Mystifine</footer>
+
+
   <script>
+    // ---------- Theme ----------
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const label = btn.querySelector(".toggle-text");
+      const sync = () => {
+        const dark = root.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-pressed", String(dark));
+        label.textContent = dark ? "Light" : "Dark";
+      };
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+
+    // ---------- Contact: copy email ----------
+    document.getElementById("copy-email").addEventListener("click", async (e) => {
+      const b = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(b.dataset.email);
+        b.textContent = "Copied";
+      } catch (err) {
+        b.textContent = b.dataset.email;
+      }
+      setTimeout(() => { b.textContent = "Copy email"; }, 2000);
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ---------- Portfolio ----------
     let gamesData = [];
     let activeFilter = "ALL";
     let activeSort = "playing";
 
-    function formatCompact(num) {
-      if (num == null || isNaN(num)) return "--";
-      return Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(num);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const formatCompact = (n) => (n == null || isNaN(n)) ? "--" : Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+    const cleanName = (name) => String(name || "Untitled experience").replace(/^\s*\[[^\]]*\]\s*/, "").trim();
+    function cleanDesc(game) {
+      if (game.blurb) return game.blurb;
+      const first = String(game.description || "").split("\n").map(l => l.trim()).find(Boolean) || "";
+      return first.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s{2,}/g, " ").trim();
     }
-
-    function getMetricValue(game, metric) {
-      if (metric === "playing") return game.playing || 0;
-      if (metric === "visits") return game.visits || 0;
-      if (metric === "favorites") return game.favoritedCount || 0;
+    const getPeak = (g) => Math.max(g.peakPlaying || 0, g.playing || 0);
+    function getMetricValue(g, m) {
+      if (m === "playing") return g.playing || 0;
+      if (m === "peak") return getPeak(g);
+      if (m === "visits") return g.visits || 0;
+      if (m === "favorites") return g.favoritedCount || 0;
       return 0;
+    }
+    function timeAgo(iso) {
+      const d = new Date(iso); if (isNaN(d)) return null;
+      const mins = Math.round((Date.now() - d) / 60000);
+      const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+      if (mins < 60) return rtf.format(-Math.max(mins, 0), "minute");
+      const hrs = Math.round(mins / 60);
+      if (hrs < 48) return rtf.format(-hrs, "hour");
+      return rtf.format(-Math.round(hrs / 24), "day");
     }
 
     function renderGrid() {
       const grid = document.getElementById("projects-grid");
+      let list = activeFilter === "ALL" ? [...gamesData] : gamesData.filter(g => g.tags.some(t => t.toUpperCase() === activeFilter));
+      if (activeSort !== "default") list.sort((a, b) => getMetricValue(b, activeSort) - getMetricValue(a, activeSort));
+      if (list.length === 0) { grid.innerHTML = `<p style="color: var(--text-muted);">No games match this filter.</p>`; return; }
 
-      // 1. Filter by tag
-      let list = activeFilter === "ALL"
-        ? [...gamesData]
-        : gamesData.filter(g => g.tags.some(t => t.toUpperCase() === activeFilter));
-
-      // 2. Sort by selected stat
-      if (activeSort !== "default") {
-        list.sort((a, b) => getMetricValue(b, activeSort) - getMetricValue(a, activeSort));
-      }
-
-      if (list.length === 0) {
-        grid.innerHTML = `<p style="color: var(--text-muted);">No projects match this filter.</p>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(game => {
-        const title = game.name || "Untitled Experience";
-        const tagsHtml = game.tags.length > 0
-          ? `<div class="role-label">${game.tags.join(" · ")}</div>`
-          : "";
-        const ccu = game.playing != null ? formatCompact(game.playing) : "--";
-        const visits = game.visits != null ? formatCompact(game.visits) : "--";
-        const favorites = game.favoritedCount != null ? formatCompact(game.favoritedCount) : "--";
-        const playUrl = game.rootPlaceId
-          ? `https://www.roblox.com/games/${game.rootPlaceId}`
-          : "#";
-
+      grid.innerHTML = list.map((game, i) => {
+        const title = esc(cleanName(game.name));
+        const peak = getPeak(game);
+        const playUrl = game.rootPlaceId ? `https://www.roblox.com/games/${encodeURIComponent(game.rootPlaceId)}` : "#";
         return `
-          <a class="project-card" href="${playUrl}" target="_blank" rel="noopener">
+          <a class="project-card${i === 0 ? " featured" : ""}" href="${playUrl}" target="_blank" rel="noopener">
             <div class="card-media">
-              ${game.thumbnailUrl ? `<img src="${game.thumbnailUrl}" alt="${title}" loading="lazy">` : ""}
-              <div class="ccu-badge">
-                <span class="ccu-dot"></span>
-                <span>${ccu} playing</span>
+              ${game.thumbnailUrl ? `<img src="${esc(game.thumbnailUrl)}" alt="" loading="lazy" onerror="this.classList.add('failed')">` : ""}
+              <div class="media-badges">
+                ${peak ? `<span class="badge peak" title="Peak concurrent players">Peak <strong>${formatCompact(peak)}</strong></span>` : ""}
+                <span class="badge live"><span class="ccu-dot"></span><strong>${formatCompact(game.playing)}</strong> playing</span>
               </div>
             </div>
             <div class="card-content">
-              <div>
-                ${tagsHtml}
-                <h2 class="card-title">${title}</h2>
-                ${game.description ? `<p class="card-desc">${game.description}</p>` : ""}
-              </div>
+              ${game.tags.length ? `<div class="card-tag">${game.tags.map(esc).join(", ")}</div>` : ""}
+              <h3 class="card-title">${title}</h3>
+              <p class="card-desc">${esc(cleanDesc(game))}</p>
               <div class="card-metrics">
-                <span class="metric-pair"><strong>${visits}</strong> visits</span>
-                <span class="metric-pair"><strong>${favorites}</strong> favs</span>
-                <span class="launch-arrow">Play ↗</span>
+                <span><strong>${formatCompact(game.visits)}</strong> visits</span>
+                <span><strong>${formatCompact(game.favoritedCount)}</strong> favorites</span>
+                <span class="play">Play</span>
               </div>
             </div>
-          </a>
-        `;
+          </a>`;
       }).join("");
     }
 
     async function init() {
       try {
-        // 1. Read Universe IDs and optional tags from games.json
-        const dbRes = await fetch("./games.json");
-        const rawList = await dbRes.json();
+        const rawList = await (await fetch("./games.json")).json();
+        const entries = rawList.map(item => {
+          if (item && typeof item === "object") {
+            const id = String(item.universeId ?? "").trim();
+            const rawTags = Array.isArray(item.tags) ? item.tags : (typeof item.tag === "string" ? [item.tag] : []);
+            return id ? { id, tags: rawTags.map(t => String(t).trim()).filter(Boolean), blurb: item.blurb ? String(item.blurb) : "" } : null;
+          }
+          const id = String(item ?? "").trim();
+          return id ? { id, tags: [], blurb: "" } : null;
+        }).filter(Boolean);
 
-        const entries = rawList
-          .map(item => {
-            if (typeof item === "object" && item !== null) {
-              const id = String(item.universeId ?? "").trim();
-              const rawTags = Array.isArray(item.tags)
-                ? item.tags
-                : (typeof item.tag === "string" ? [item.tag] : []);
-              const tags = rawTags.map(t => String(t).trim()).filter(Boolean);
-              return id ? { id, tags } : null;
-            }
-            const id = String(item ?? "").trim();
-            return id ? { id, tags: [] } : null;
-          })
-          .filter(Boolean);
-
-        if (entries.length === 0) {
-          document.getElementById("projects-grid").innerHTML =
-            `<p style="color: var(--text-muted);">Add Universe IDs to games.json to display projects.</p>`;
-          return;
-        }
-
-        // 2. Fetch all game details + thumbnails from stats.json
         const statsRes = await fetch(`./stats.json?t=${Date.now()}`);
         if (!statsRes.ok) throw new Error(`HTTP ${statsRes.status}`);
         const statsJson = await statsRes.json();
-        if (!Array.isArray(statsJson.data) || statsJson.data.length === 0) {
-          throw new Error("stats.json has no game data");
-        }
+        const byId = {};
+        (statsJson.data || []).forEach(item => { byId[String(item.id)] = item; });
+        gamesData = entries.map(({ id, tags, blurb }) => byId[id] ? { ...byId[id], tags, blurb } : null).filter(Boolean);
+        if (!gamesData.length) throw new Error("No game data");
 
-        const returnedMap = {};
-        statsJson.data.forEach(item => {
-          returnedMap[String(item.id)] = item;
-        });
-
-        // Preserve the exact order listed in games.json and attach optional tags
-        gamesData = entries
-          .map(({ id, tags }) => {
-            const game = returnedMap[id];
-            return game ? { ...game, tags } : null;
-          })
-          .filter(Boolean);
-
-        // 3. Populate tag filter pills automatically (skipping games with no tags)
+        // Filter pills: only shown when there's more than one tag to choose from
         const filterBar = document.getElementById("filter-bar");
-        const uniqueTags = [];
-        const seenTags = new Set();
-
-        gamesData.forEach(g => {
-          g.tags.forEach(tag => {
-            const upper = tag.toUpperCase();
-            if (upper !== "ALL" && !seenTags.has(upper)) {
-              seenTags.add(upper);
-              uniqueTags.push(tag);
-            }
-          });
-        });
-
-        uniqueTags.forEach(tag => {
-          const btn = document.createElement("button");
-          btn.className = "filter-btn";
-          btn.dataset.filter = tag.toUpperCase();
-          btn.textContent = tag;
-          filterBar.appendChild(btn);
-        });
-
+        const seen = new Set();
+        gamesData.forEach(g => g.tags.forEach(tag => {
+          const up = tag.toUpperCase();
+          if (up !== "ALL" && !seen.has(up)) {
+            seen.add(up);
+            const b = document.createElement("button");
+            b.className = "filter-btn"; b.dataset.filter = up; b.textContent = tag;
+            filterBar.appendChild(b);
+          }
+        }));
+        filterBar.hidden = seen.size < 2;
         filterBar.addEventListener("click", (e) => {
           if (!e.target.classList.contains("filter-btn")) return;
-          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
           e.target.classList.add("active");
           activeFilter = e.target.dataset.filter;
           renderGrid();
         });
+        document.getElementById("sort-select").addEventListener("change", (e) => { activeSort = e.target.value; renderGrid(); });
 
-        document.getElementById("sort-select").addEventListener("change", (e) => {
-          activeSort = e.target.value;
-          renderGrid();
-        });
+        let visits = 0, ccu = 0, favs = 0, maxPeak = 0;
+        gamesData.forEach(g => { visits += g.visits || 0; ccu += g.playing || 0; favs += g.favoritedCount || 0; maxPeak = Math.max(maxPeak, getPeak(g)); });
+        const peakTotal = Math.max(statsJson.peakTotalPlaying || 0, ccu, maxPeak);
 
-        // 4. Compute accumulated totals across all fetched games
-        let sumVisits = 0;
-        let sumCcu = 0;
-        let sumFavs = 0;
-
-        gamesData.forEach(game => {
-          sumVisits += game.visits || 0;
-          sumCcu += game.playing || 0;
-          sumFavs += game.favoritedCount || 0;
-        });
-
-        document.getElementById("total-visits").innerHTML = sumVisits ? `${formatCompact(sumVisits)}<span class="accent">+</span>` : "--";
-        document.getElementById("total-ccu").textContent = sumCcu ? formatCompact(sumCcu) : "--";
-        document.getElementById("total-favorites").textContent = sumFavs ? formatCompact(sumFavs) : "--";
+        document.getElementById("total-visits").textContent = visits ? `${formatCompact(visits)}+` : "--";
+        document.getElementById("total-ccu").textContent = ccu ? formatCompact(ccu) : "--";
+        document.getElementById("peak-ccu").textContent = peakTotal ? formatCompact(peakTotal) : "--";
+        document.getElementById("total-favorites").textContent = favs ? formatCompact(favs) : "--";
         document.getElementById("total-games").textContent = gamesData.length;
-
+        const ago = timeAgo(statsJson.updatedAt);
+        if (ago) document.getElementById("updated-ago").textContent = `Updated ${ago}`;
+        if (statsJson.peakTotalPlayingAt && peakTotal === statsJson.peakTotalPlaying) {
+          const d = new Date(statsJson.peakTotalPlayingAt);
+          if (!isNaN(d)) document.getElementById("peak-ccu-sub").textContent = `Combined, ${d.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" })}`;
+        }
         renderGrid();
       } catch (err) {
         document.getElementById("projects-grid").innerHTML =
-          `<p style="color: var(--text-muted);">Unable to load portfolio data. Check games.json and stats.json.</p>`;
+          `<p style="color: var(--text-muted);">Game stats couldn't load. Check that games.json and stats.json are valid JSON.</p>`;
         console.error(err);
       }
     }
-
     init();
+
   </script>
 </body>
 </html>
