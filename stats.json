@@ -1,5 +1,7 @@
 {
-  "updatedAt": "2026-12-21T07:30:35.644Z",
+  "updatedAt": "2026-12-21T07:51:18.758Z",
+  "peakTotalPlaying": 591,
+  "peakTotalPlayingAt": "2026-12-21T07:51:18.560Z",
   "data": [
     {
       "id": 10774431049,
@@ -22,8 +24,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 129,
-      "visits": 256477,
+      "playing": 122,
+      "visits": 256599,
       "maxPlayers": 12,
       "created": "2026-11-02T23:22:28.549Z",
       "updated": "2026-12-12T06:29:22.998Z",
@@ -36,13 +38,15 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 24408,
+      "favoritedCount": 24412,
       "canonicalUrlPath": "/games/133438764126978/1-Demon-Lord-Evolution",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-c1d6ea29262583a3a52e3f62fe73a5fb/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797753635790
+      "thumbnailUpdatedAt": 1797753635790,
+      "peakPlaying": 122,
+      "peakPlayingAt": "2026-12-21T07:51:18.560Z"
     },
     {
       "id": 10768522184,
@@ -65,8 +69,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 12,
-      "visits": 961770,
+      "playing": 8,
+      "visits": 961782,
       "maxPlayers": 6,
       "created": "2026-09-28T23:40:45.434Z",
       "updated": "2026-12-01T00:15:33.079Z",
@@ -85,7 +89,9 @@
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-9e7b704a80d4932173964a10d9af5f01/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797753635790
+      "thumbnailUpdatedAt": 1797753635790,
+      "peakPlaying": 8,
+      "peakPlayingAt": "2026-12-21T07:51:18.560Z"
     },
     {
       "id": 10771804965,
@@ -108,8 +114,8 @@
       "allowedGearCategories": [],
       "isGenreEnforced": false,
       "copyingAllowed": false,
-      "playing": 455,
-      "visits": 6104304,
+      "playing": 427,
+      "visits": 6104935,
       "maxPlayers": 7,
       "created": "2026-10-18T20:50:21.731Z",
       "updated": "2026-12-21T06:22:53.101Z",
@@ -122,13 +128,60 @@
       "untranslated_genre_l1": "simulation",
       "isAllGenre": true,
       "isFavoritedByUser": false,
-      "favoritedCount": 157524,
+      "favoritedCount": 157540,
       "canonicalUrlPath": "/games/82505988558777/Shoot-to-Steal-an-Egg",
       "isContentRestricted": false,
       "isOfficiallyLicensed": false,
       "isCommunityLicensed": false,
       "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-568566da01c9cf2864bcbe71add41dd2/768/432/Image/Png/noFilter",
-      "thumbnailUpdatedAt": 1797759038205
+      "thumbnailUpdatedAt": 1797759038205,
+      "peakPlaying": 427,
+      "peakPlayingAt": "2026-12-21T07:51:18.560Z"
+    },
+    {
+      "id": 10769836089,
+      "rootPlaceId": 86697511509268,
+      "name": "[W10🌍] +1 Fighter Evolve",
+      "description": "Train your Power, beat the world's toughest fighters 1v1 and become the World's Strongest!\n\n🎁 CODES: RELEASE, THANKYOU, EVOLVE, WORLDSTRONGEST\n\n🖱️ Click to gain +1 Power!\n🥊 Fight 1v1 through 80 fighters across Japan, Thailand, Brazil and the USA!\n🏆 Win fights for Wins and climb the leaderboards!\n🥋 Unlock Fighting Styles, each stronger than the last!\n🔥 AWAKEN Modes to turn a losing fight around!\n🃏 Open card packs to collect Mentors for powerful boosts!\n👹 Team up with the server to fight Legends for big rewards!\n🔁 Rebirth and Prestige to grow stronger every run!\n👥 Play with friends for +10% Power each (up to +50%)!\n\n👍 Like and ⭐ Favorite the game for updates!\n\nPremium users get +10% Power!\nGroup members get +10% Power!",
+      "sourceName": null,
+      "sourceDescription": null,
+      "creator": {
+        "id": 15005858,
+        "name": "Quickmade Studios",
+        "type": "Group",
+        "isRNVAccount": false,
+        "hasVerifiedBadge": false
+      },
+      "price": null,
+      "allowedGearGenres": [
+        "All"
+      ],
+      "allowedGearCategories": [],
+      "isGenreEnforced": false,
+      "copyingAllowed": false,
+      "playing": 34,
+      "visits": 75605,
+      "maxPlayers": 12,
+      "created": "2026-10-08T07:28:01.402Z",
+      "updated": "2026-12-19T17:44:17.794Z",
+      "studioAccessToApisAllowed": false,
+      "createVipServersAllowed": false,
+      "universeAvatarType": "MorphToR15",
+      "genre": "All",
+      "genre_l1": "Simulation",
+      "genre_l2": "Incremental Simulator",
+      "untranslated_genre_l1": "simulation",
+      "isAllGenre": true,
+      "isFavoritedByUser": false,
+      "favoritedCount": 1639,
+      "canonicalUrlPath": "/games/86697511509268/1-Fighter-Evolve",
+      "isContentRestricted": false,
+      "isOfficiallyLicensed": false,
+      "isCommunityLicensed": false,
+      "thumbnailUrl": "https://tr.rbxcdn.com/180DAY-80bee53363c271951fe1f094bc4babe8/768/432/Image/Png/noFilter",
+      "thumbnailUpdatedAt": 1797839478560,
+      "peakPlaying": 34,
+      "peakPlayingAt": "2026-12-21T07:51:18.560Z"
     }
   ]
 }
