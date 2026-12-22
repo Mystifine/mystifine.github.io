@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "games.json"
+      - ".github/scripts/update-game-stats.mjs"
   workflow_dispatch:
 
 permissions:

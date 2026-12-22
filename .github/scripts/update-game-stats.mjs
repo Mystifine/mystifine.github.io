@@ -185,15 +185,18 @@ for (let i = 0; i < idsNeedingThumbs.length; i += THUMB_CHUNK_SIZE) {
   }
 }
 
-// Once a day, look up recorded peaks
+// Look up recorded peaks once a day, and at once after a push (such as a new game in games.json)
 const recordedPeaks = {};
-if (now - peakCheckedAt >= PEAK_CHECK_MS) {
+if (now - peakCheckedAt >= PEAK_CHECK_MS || process.env.GITHUB_EVENT_NAME === "push") {
   peakCheckedAt = now;
   for (const id of universeIds) {
     const visits = Number((freshGamesMap[id] || prevMap[id])?.visits) || 0;
     recordedPeaks[id] = await fetchRecordedPeak(id, visits);
     await sleep(DELAY_MS);
   }
+  // Shown on the run's page in the Actions tab
+  const found = Object.entries(recordedPeaks).filter(([, p]) => p).map(([id, p]) => `${id}: ${p.value}`);
+  console.log(`::notice title=RoVitals peaks::${found.length} of ${universeIds.length} found. ${found.join(", ")}`);
 }
 
 // 4. Merge in games.json order, falling back to previous entry if a chunk failed
