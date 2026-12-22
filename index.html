@@ -182,31 +182,19 @@
     .card-media { position: relative; aspect-ratio: 16 / 9; background: var(--bg-media); overflow: hidden; }
     .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-media img.failed { visibility: hidden; }
-    .media-badges {
-      position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.7rem;
-      display: flex; justify-content: space-between; gap: 0.5rem; pointer-events: none;
-    }
-    .badge {
-      background: rgba(9, 10, 15, 0.78); color: #f3f4f6;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 0.28rem 0.6rem; border-radius: 8px; font-size: 0.76rem; font-weight: 500;
-      display: inline-flex; align-items: center; gap: 0.38rem; white-space: nowrap;
-    }
-    .badge strong { font-weight: 700; }
-    .badge.peak { color: #fcd34d; border-color: rgba(251, 191, 36, 0.4); }
-    .badge.live { margin-left: auto; }
-    .ccu-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
     .card-content { padding: 1.2rem 1.35rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
-    .card-tag { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+    .card-top { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+    .play { margin-left: auto; }
     .card-title { font-family: var(--font-display); font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
     .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; }
     .card-metrics {
-      margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle);
-      display: flex; align-items: center; gap: 1.25rem; font-size: 0.84rem; color: var(--text-muted);
+      display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.75rem;
+      margin-top: auto; padding-top: 0.95rem; border-top: 1px solid var(--border-subtle);
     }
-    .card-metrics strong { color: var(--text-main); font-weight: 600; }
-    .play { margin-left: auto; color: var(--accent); font-weight: 600; }
+    .metric-value { display: block; font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; line-height: 1.25; color: var(--text-main); }
+    .metric-label { display: flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
+    .metric.peak .metric-value { color: var(--amber); }
+    .ccu-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c-green); }
 
     /* ---------- Contact ---------- */
     .contact {
@@ -247,7 +235,8 @@
     [data-variant="b"] .project-card.featured .card-content { padding: 1.8rem 2rem; justify-content: center; }
     [data-variant="b"] .project-card.featured .card-title { font-size: 1.9rem; letter-spacing: -0.025em; }
     [data-variant="b"] .project-card.featured .card-desc { font-size: 1.02rem; margin-bottom: 1.5rem; }
-    [data-variant="b"] .project-card.featured .card-metrics { margin-top: 0; font-size: 0.92rem; }
+    [data-variant="b"] .project-card.featured .card-metrics { margin-top: 0; }
+    [data-variant="b"] .project-card.featured .metric-value { font-size: 1.4rem; }
     [data-variant="b"] .contact { background: none; box-shadow: none; border-width: 1px 0 0; border-radius: 0; padding: 2.25rem 0 0; }
 
     /* ---------- Responsive ---------- */
@@ -443,25 +432,21 @@
 
       grid.innerHTML = list.map((game, i) => {
         const title = esc(cleanName(game.name));
-        const peak = getPeak(game);
         const playUrl = game.rootPlaceId ? `https://www.roblox.com/games/${encodeURIComponent(game.rootPlaceId)}` : "#";
         return `
           <a class="project-card${i === 0 ? " featured" : ""}" href="${playUrl}" target="_blank" rel="noopener">
             <div class="card-media">
               ${game.thumbnailUrl ? `<img src="${esc(game.thumbnailUrl)}" alt="" loading="lazy" onerror="this.classList.add('failed')">` : ""}
-              <div class="media-badges">
-                ${peak ? `<span class="badge peak" title="Peak concurrent players">Peak <strong>${formatCompact(peak)}</strong></span>` : ""}
-                <span class="badge live"><span class="ccu-dot"></span><strong>${formatCompact(game.playing)}</strong> playing</span>
-              </div>
             </div>
             <div class="card-content">
-              ${game.tags.length ? `<div class="card-tag">${game.tags.map(esc).join(", ")}</div>` : ""}
+              <div class="card-top"><span>${game.tags.map(esc).join(", ")}</span><span class="play">Play</span></div>
               <h3 class="card-title">${title}</h3>
               <p class="card-desc">${esc(cleanDesc(game))}</p>
               <div class="card-metrics">
-                <span><strong>${formatCompact(game.visits)}</strong> visits</span>
-                <span><strong>${formatCompact(game.favoritedCount)}</strong> favorites</span>
-                <span class="play">Play</span>
+                <div class="metric"><span class="metric-value">${formatCompact(game.playing)}</span><span class="metric-label"><span class="ccu-dot"></span>Playing</span></div>
+                <div class="metric peak" title="Peak concurrent players"><span class="metric-value">${formatCompact(getPeak(game))}</span><span class="metric-label">Peak CCU</span></div>
+                <div class="metric"><span class="metric-value">${formatCompact(game.visits)}</span><span class="metric-label">Visits</span></div>
+                <div class="metric"><span class="metric-value">${formatCompact(game.favoritedCount)}</span><span class="metric-label">Favorites</span></div>
               </div>
             </div>
           </a>`;
