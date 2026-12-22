@@ -4,6 +4,7 @@ const GAMES_CHUNK_SIZE = 25;
 const THUMB_CHUNK_SIZE = 50;
 const DELAY_MS = 1000; // 1s between requests to stay under rate limits
 const THUMB_TTL_MS = 24 * 60 * 60 * 1000; // Refresh thumbnails every 24 hours
+const PEAK_CHECK_MS = 23 * 60 * 60 * 1000; // Look up recorded peaks about once a day
 const HEADERS = {
   "Accept": "application/json",
   "User-Agent": "MystifinePortfolioBot/1.0",
@@ -58,12 +59,45 @@ const universeIds = rawList
   .map((id) => String(id).trim())
   .filter(Boolean);
 
-// Optional manual peak seeds: { "universeId": "...", "peakCcu": 12345 } in games.json
+// A peak recorded elsewhere, from a RoVitals game page: { value, at } or null.
+// Roblox's public API only has the current count. RoVitals samples busy games more often
+// than this job runs, so it catches spikes we miss. Any failure is skipped: saved peaks stay.
+async function fetchRecordedPeak(id, visits) {
+  try {
+    const res = await fetch(`https://rovitals.com/game/${id}`, {
+      headers: { "Accept": "text/html", "User-Agent": "PortfolioStatsBot/1.0" },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) {
+      console.warn(`RoVitals: ${res.status} for ${id}; skipped.`);
+      return null;
+    }
+    const match = (await res.text()).match(/observed peak, [^.]*? is ([\d,]+) on ([A-Z][a-z]+ \d{1,2}, \d{4})/);
+    const value = match ? Number(match[1].replace(/,/g, "")) : 0;
+    const at = match ? new Date(`${match[2]} 12:00 UTC`) : null;
+    // Peaks never go down, so refuse a number that can't be right.
+    if (!(value > 0) || value > visits || isNaN(at) || at > Date.now() + PEAK_CHECK_MS) {
+      console.warn(`RoVitals: no usable peak for ${id}; skipped.`);
+      return null;
+    }
+    console.log(`RoVitals: ${id} peaked at ${value} on ${match[2]}.`);
+    return { value, at: at.toISOString() };
+  } catch (err) {
+    console.warn(`RoVitals: ${err.message} for ${id}; skipped.`);
+    return null;
+  }
+}
+
+// Optional manual peak seeds: { "universeId": "...", "peakCcu": 12345, "peakCcuAt": "2026-11-29" } in games.json
 // (e.g. the all-time peak from the Creator Dashboard, which the public API doesn't expose).
 const manualPeaks = {};
 for (const item of rawList) {
   if (item && typeof item === "object" && Number(item.peakCcu) > 0) {
-    manualPeaks[String(item.universeId).trim()] = Number(item.peakCcu);
+    const at = new Date(`${item.peakCcuAt}T12:00:00Z`);
+    manualPeaks[String(item.universeId).trim()] = {
+      value: Number(item.peakCcu),
+      at: isNaN(at) ? null : at.toISOString(),
+    };
   }
 }
 
@@ -74,12 +108,14 @@ if (universeIds.length === 0) {
 
 const prevMap = {};
 let prevPeakTotal = { value: 0, at: null };
+let peakCheckedAt = 0;
 if (fs.existsSync("stats.json")) {
   try {
     const prevJson = JSON.parse(fs.readFileSync("stats.json", "utf8"));
     for (const item of prevJson.data || []) {
       prevMap[String(item.id)] = item;
     }
+    peakCheckedAt = Number(prevJson.peakCheckedAt) || 0;
     if (Number(prevJson.peakTotalPlaying) > 0) {
       prevPeakTotal = { value: Number(prevJson.peakTotalPlaying), at: prevJson.peakTotalPlayingAt || null };
     }
@@ -149,6 +185,17 @@ for (let i = 0; i < idsNeedingThumbs.length; i += THUMB_CHUNK_SIZE) {
   }
 }
 
+// Once a day, look up recorded peaks
+const recordedPeaks = {};
+if (now - peakCheckedAt >= PEAK_CHECK_MS) {
+  peakCheckedAt = now;
+  for (const id of universeIds) {
+    const visits = Number((freshGamesMap[id] || prevMap[id])?.visits) || 0;
+    recordedPeaks[id] = await fetchRecordedPeak(id, visits);
+    await sleep(DELAY_MS);
+  }
+}
+
 // 4. Merge in games.json order, falling back to previous entry if a chunk failed
 const merged = universeIds
   .map((id) => {
@@ -158,13 +205,13 @@ const merged = universeIds
     const prev = prevMap[id];
     const isLive = Boolean(freshGamesMap[id]);
     const current = isLive ? Number(game.playing) || 0 : 0;
-    const prevPeak = Number(prev?.peakPlaying) || 0;
-    const manualPeak = manualPeaks[id] || 0;
-    const peakPlaying = Math.max(prevPeak, manualPeak, current);
-    const peakPlayingAt =
-      current >= peakPlaying && current > prevPeak && current >= manualPeak
-        ? new Date(now).toISOString()
-        : prev?.peakPlayingAt ?? null;
+    // The highest peak wins and keeps its own date; on a tie the earlier entry stays.
+    const { value: peakPlaying, at: peakPlayingAt } = [
+      { value: Number(prev?.peakPlaying) || 0, at: prev?.peakPlayingAt ?? null },
+      manualPeaks[id],
+      recordedPeaks[id],
+      { value: current, at: new Date(now).toISOString() },
+    ].reduce((best, p) => (p && p.value > best.value ? p : best));
     return {
       ...game,
       thumbnailUrl: thumb?.url ?? prev?.thumbnailUrl ?? null,
@@ -191,13 +238,13 @@ if (currentTotal > peakTotalPlaying) {
 }
 if (maxSinglePeak > peakTotalPlaying) {
   peakTotalPlaying = maxSinglePeak;
-  peakTotalPlayingAt = merged.find((g) => g.peakPlaying === maxSinglePeak)?.peakPlayingAt ?? peakTotalPlayingAt;
+  peakTotalPlayingAt = merged.find((g) => g.peakPlaying === maxSinglePeak)?.peakPlayingAt ?? null;
 }
 
 fs.writeFileSync(
   "stats.json",
   JSON.stringify(
-    { updatedAt: new Date().toISOString(), peakTotalPlaying, peakTotalPlayingAt, data: merged },
+    { updatedAt: new Date().toISOString(), peakTotalPlaying, peakTotalPlayingAt, peakCheckedAt, data: merged },
     null,
     2
   ) + "\n"

@@ -1,6 +1,6 @@
 [
-  { "universeId": "10774431049", "tags": ["Incremental"], "note": "+1DemonLordEvolution", "blurb": "Train your power, harvest souls and evolve into a Demon Lord." },
-  { "universeId": "10768522184", "tags": ["Incremental"], "note": "AriseShadows", "blurb": "Clear dungeons, raise fallen enemies and build a shadow army." },
-  { "universeId": "10771804965", "tags": ["Incremental"], "note": "ShootToStealAnEgg", "blurb": "Shoot boxes to hatch rare pets, steal them and escape the guards." },
+  { "universeId": "10774431049", "peakCcu": 386, "peakCcuAt": "2026-12-12", "tags": ["Incremental"], "note": "+1DemonLordEvolution", "blurb": "Train your power, harvest souls and evolve into a Demon Lord." },
+  { "universeId": "10768522184", "peakCcu": 1427, "peakCcuAt": "2026-11-05", "tags": ["Incremental"], "note": "AriseShadows", "blurb": "Clear dungeons, raise fallen enemies and build a shadow army." },
+  { "universeId": "10771804965", "peakCcu": 15295, "peakCcuAt": "2026-11-29", "tags": ["Incremental"], "note": "ShootToStealAnEgg", "blurb": "Shoot boxes to hatch rare pets, steal them and escape the guards." },
   { "universeId": "10769836089", "tags": ["Incremental"], "note": "+1FighterEvolve", "blurb": "Train your power and beat the world's toughest fighters 1v1." }
 ]

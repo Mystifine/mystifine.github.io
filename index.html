@@ -381,7 +381,7 @@
     </section>
   </main>
 
-  <footer>© <span id="year">2026</span> Mystifine</footer>
+  <footer>© <span id="year">2026</span> Mystifine. Peak data: <a href="https://rovitals.com" target="_blank" rel="noopener" style="color: inherit;">RoVitals</a> and live tracking.</footer>
 
 
   <script>
@@ -537,7 +537,7 @@
         if (ago) document.getElementById("updated-ago").textContent = `Updated ${ago}`;
         if (statsJson.peakTotalPlayingAt && peakTotal === statsJson.peakTotalPlaying) {
           const d = new Date(statsJson.peakTotalPlayingAt);
-          if (!isNaN(d)) document.getElementById("peak-ccu-sub").textContent = `Combined, ${d.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" })}`;
+          if (!isNaN(d)) document.getElementById("peak-ccu-sub").textContent = `${peakTotal === maxPeak ? "Single game" : "Combined"}, ${d.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" })}`;
         }
         renderGrid();
       } catch (err) {
