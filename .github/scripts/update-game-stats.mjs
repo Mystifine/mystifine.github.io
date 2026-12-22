@@ -63,9 +63,9 @@ const universeIds = rawList
 // Roblox's public API only has the current count. RoVitals samples busy games more often
 // than this job runs, so it catches spikes we miss. Any failure is skipped: saved peaks stay.
 const peakProblems = new Set();
-async function fetchRecordedPeak(id, visits) {
+async function fetchRecordedPeak(id, placeId, visits) {
   try {
-    const res = await fetch(`https://rovitals.com/game/${id}`, {
+    const res = await fetch(`https://rovitals.com/game/${placeId}`, {
       headers: { "Accept": "text/html", "User-Agent": "PortfolioStatsBot/1.0" },
       signal: AbortSignal.timeout(20000),
     });
@@ -194,8 +194,9 @@ const recordedPeaks = {};
 if (now - peakCheckedAt >= PEAK_CHECK_MS || process.env.GITHUB_EVENT_NAME === "push") {
   peakCheckedAt = now;
   for (const id of universeIds) {
-    const visits = Number((freshGamesMap[id] || prevMap[id])?.visits) || 0;
-    recordedPeaks[id] = await fetchRecordedPeak(id, visits);
+    const game = freshGamesMap[id] || prevMap[id];
+    if (!game?.rootPlaceId) continue;
+    recordedPeaks[id] = await fetchRecordedPeak(id, game.rootPlaceId, Number(game.visits) || 0);
     await sleep(DELAY_MS);
   }
   // Shown on the run's page in the Actions tab
