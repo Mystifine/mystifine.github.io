@@ -62,6 +62,7 @@ const universeIds = rawList
 // A peak recorded elsewhere, from a RoVitals game page: { value, at } or null.
 // Roblox's public API only has the current count. RoVitals samples busy games more often
 // than this job runs, so it catches spikes we miss. Any failure is skipped: saved peaks stay.
+const peakProblems = new Set();
 async function fetchRecordedPeak(id, visits) {
   try {
     const res = await fetch(`https://rovitals.com/game/${id}`, {
@@ -70,6 +71,7 @@ async function fetchRecordedPeak(id, visits) {
     });
     if (!res.ok) {
       console.warn(`RoVitals: ${res.status} for ${id}; skipped.`);
+      peakProblems.add(`HTTP ${res.status}${res.headers.get("cf-mitigated") ? " (bot check)" : ""}`);
       return null;
     }
     const match = (await res.text()).match(/observed peak, [^.]*? is ([\d,]+) on ([A-Z][a-z]+ \d{1,2}, \d{4})/);
@@ -78,12 +80,14 @@ async function fetchRecordedPeak(id, visits) {
     // Peaks never go down, so refuse a number that can't be right.
     if (!(value > 0) || value > visits || isNaN(at) || at > Date.now() + PEAK_CHECK_MS) {
       console.warn(`RoVitals: no usable peak for ${id}; skipped.`);
+      peakProblems.add("no peak on the page");
       return null;
     }
     console.log(`RoVitals: ${id} peaked at ${value} on ${match[2]}.`);
     return { value, at: at.toISOString() };
   } catch (err) {
     console.warn(`RoVitals: ${err.message} for ${id}; skipped.`);
+    peakProblems.add(err.message);
     return null;
   }
 }
@@ -196,7 +200,7 @@ if (now - peakCheckedAt >= PEAK_CHECK_MS || process.env.GITHUB_EVENT_NAME === "p
   }
   // Shown on the run's page in the Actions tab
   const found = Object.entries(recordedPeaks).filter(([, p]) => p).map(([id, p]) => `${id}: ${p.value}`);
-  console.log(`::notice title=RoVitals peaks::${found.length} of ${universeIds.length} found. ${found.join(", ")}`);
+  console.log(`::notice title=RoVitals peaks::${found.length} of ${universeIds.length} found. ${found.join(", ")} ${peakProblems.size ? `Skipped: ${[...peakProblems].join(", ")}` : ""}`);
 }
 
 // 4. Merge in games.json order, falling back to previous entry if a chunk failed
