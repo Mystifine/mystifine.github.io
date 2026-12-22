@@ -135,7 +135,7 @@
     .intro-banner p { font-size: 1rem; color: var(--text-muted); }
 
     /* ---------- Stats (base) ---------- */
-    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2.75rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.75rem; }
     .stat {
       background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
       padding: 1.25rem 1.35rem; box-shadow: var(--shadow-card);
@@ -147,8 +147,6 @@
       letter-spacing: -0.03em; line-height: 1.1;
     }
     .stat-sub { margin-top: 0.4rem; font-size: 0.76rem; color: var(--text-muted); }
-    .stat.peak { border-color: color-mix(in srgb, var(--amber) 40%, transparent); background: linear-gradient(var(--amber-soft), var(--amber-soft)), var(--bg-surface); }
-    .stat.peak .stat-value { color: var(--amber); }
 
     /* ---------- Controls ---------- */
     .section-head {
@@ -243,7 +241,6 @@
       border-left: 1px solid var(--border-subtle); padding: 1.2rem 1.4rem;
     }
     [data-variant="b"] .stat:first-child { border-left: 0; }
-    [data-variant="b"] .stat.peak { background: var(--amber-soft); }
     [data-variant="b"] .projects-grid { grid-template-columns: repeat(3, 1fr); }
     [data-variant="b"] .project-card.featured { grid-column: 1 / -1; flex-direction: row; }
     [data-variant="b"] .project-card.featured .card-media { flex: 0 0 58%; aspect-ratio: auto; min-height: 320px; }
@@ -255,9 +252,6 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1040px) {
-      .stats-grid { grid-template-columns: repeat(3, 1fr); }
-      [data-variant="b"] .stat:nth-child(4) { border-left: 0; }
-      [data-variant="b"] .stat:nth-child(n+4) { border-top: 1px solid var(--border-subtle); }
       [data-variant="b"] .projects-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
@@ -272,11 +266,9 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
       .stat { padding: 1rem 1.05rem; }
       .stat-value { font-size: 1.6rem; }
-      .stat.peak { grid-column: 1 / -1; }
       [data-variant="b"] .stat { border-left: 0; border-top: 1px solid var(--border-subtle); }
       [data-variant="b"] .stat:nth-child(even) { border-left: 1px solid var(--border-subtle); }
       [data-variant="b"] .stat:nth-child(-n+2) { border-top: 0; }
-      [data-variant="b"] .stat.peak { order: -1; border-left: 0; border-top: 0; border-bottom: 1px solid var(--border-subtle); }
       [data-variant="b"] .stat:nth-child(1), [data-variant="b"] .stat:nth-child(2) { border-top: 0; }
       .section-head { align-items: flex-start; flex-direction: column; }
       .controls { width: 100%; justify-content: space-between; }
@@ -326,11 +318,6 @@
         <div class="stat-label">Playing now</div>
         <div class="stat-value" id="total-ccu">--</div>
         <div class="stat-sub" id="updated-ago">Live</div>
-      </div>
-      <div class="stat peak">
-        <div class="stat-label">Peak CCU</div>
-        <div class="stat-value" id="peak-ccu">--</div>
-        <div class="stat-sub" id="peak-ccu-sub">Combined, all games</div>
       </div>
       <div class="stat">
         <div class="stat-label">Favorites</div>
@@ -524,21 +511,15 @@
         });
         document.getElementById("sort-select").addEventListener("change", (e) => { activeSort = e.target.value; renderGrid(); });
 
-        let visits = 0, ccu = 0, favs = 0, maxPeak = 0;
-        gamesData.forEach(g => { visits += g.visits || 0; ccu += g.playing || 0; favs += g.favoritedCount || 0; maxPeak = Math.max(maxPeak, getPeak(g)); });
-        const peakTotal = Math.max(statsJson.peakTotalPlaying || 0, ccu, maxPeak);
+        let visits = 0, ccu = 0, favs = 0;
+        gamesData.forEach(g => { visits += g.visits || 0; ccu += g.playing || 0; favs += g.favoritedCount || 0; });
 
         document.getElementById("total-visits").textContent = visits ? `${formatCompact(visits)}+` : "--";
         document.getElementById("total-ccu").textContent = ccu ? formatCompact(ccu) : "--";
-        document.getElementById("peak-ccu").textContent = peakTotal ? formatCompact(peakTotal) : "--";
         document.getElementById("total-favorites").textContent = favs ? formatCompact(favs) : "--";
         document.getElementById("total-games").textContent = gamesData.length;
         const ago = timeAgo(statsJson.updatedAt);
         if (ago) document.getElementById("updated-ago").textContent = `Updated ${ago}`;
-        if (statsJson.peakTotalPlayingAt && peakTotal === statsJson.peakTotalPlaying) {
-          const d = new Date(statsJson.peakTotalPlayingAt);
-          if (!isNaN(d)) document.getElementById("peak-ccu-sub").textContent = `${peakTotal === maxPeak ? "Single game" : "Combined"}, ${d.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" })}`;
-        }
         renderGrid();
       } catch (err) {
         document.getElementById("projects-grid").innerHTML =
